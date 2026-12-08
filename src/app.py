@@ -97,7 +97,11 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
-# Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(
+            status_code=409,
+            detail=f"{email} is already signed up for {activity_name}",
+        )
 
     # Add student
     activity["participants"].append(email)
